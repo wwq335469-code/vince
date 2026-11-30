@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>集团计量数据驾驶舱</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2b;--panel-2:#102238;--line:#1d344b;--text:#e8f1fb;--muted:#89a0b7;--cyan:#39d5e8;--blue:#568cff;--green:#32d39a;--orange:#ffb454;--red:#ff667a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12334d 0,transparent 46%),var(--bg);color:var(--text);font:14px/1.5 Inter,"Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+    .shell{max-width:1680px;margin:auto;padding:22px 28px 30px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #1b3045;padding:0 0 18px}.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#35d9e8,#357cff);display:grid;place-items:center;color:#07111f;font-size:22px;font-weight:900;box-shadow:0 0 24px #39d5e833}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}.brand h1{font-size:22px;margin:2px 0 0;letter-spacing:1px}.header-right{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.live{display:flex;align-items:center;gap:7px}.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}button,select{font:inherit;color:var(--text);background:#102238;border:1px solid #29435d;border-radius:8px;padding:8px 11px;cursor:pointer}button:hover,select:hover{border-color:var(--cyan)}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0}.toolbar-note{font-size:12px;color:#b8c5d3}.toolbar-note strong{color:var(--orange);font-weight:600}.controls{display:flex;align-items:center;gap:9px}.updated{font-size:12px;color:var(--muted);white-space:nowrap}
+    .grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.card{background:linear-gradient(145deg,rgba(16,34,56,.96),rgba(10,24,39,.96));border:1px solid #1c344b;border-radius:13px;box-shadow:0 12px 28px #00000014}.kpi{padding:18px 20px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;right:-20px;top:-35px;width:105px;height:105px;border-radius:50%;background:var(--glow,#39d5e8);opacity:.08;filter:blur(2px)}.kpi-label{color:var(--muted);font-size:12px}.kpi-main{display:flex;align-items:baseline;gap:8px;margin:9px 0 4px}.kpi-value{font-size:30px;font-weight:700;letter-spacing:.3px}.kpi-unit{font-size:12px;color:#9bb0c4}.kpi-foot{font-size:11px;color:var(--muted)}.trend-up{color:var(--orange)}.trend-down{color:var(--green)}
+    .main-grid{grid-template-columns:minmax(0,1.8fr) minmax(300px,.9fr);margin-bottom:14px}.card-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0}.card-title{font-size:14px;font-weight:650}.card-sub{font-size:11px;color:var(--muted);margin-top:3px}.legend{display:flex;gap:16px;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}.dot.prior{background:#60738b}.chart-box{padding:8px 14px 12px;height:270px}.chart-box svg{width:100%;height:100%;overflow:visible}.axis{stroke:#243b52;stroke-width:1}.gridline{stroke:#1a3045;stroke-width:1;stroke-dasharray:3 5}.axis-label{fill:#7890a8;font-size:10px}.line-current{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #39d5e855)}.line-prior{fill:none;stroke:#7187a1;stroke-width:1.6;stroke-dasharray:5 5;stroke-linecap:round}.area-current{opacity:.13}.chart-tooltip{font-size:10px;fill:#dcecff}
+    .side-card{padding-bottom:15px}.donut-area{display:flex;align-items:center;justify-content:center;gap:24px;padding:20px 14px 14px}.donut{width:148px;height:148px;border-radius:50%;position:relative;background:conic-gradient(var(--green) 0 72%,var(--orange) 72% 88%,#60738b 88% 100%);display:grid;place-items:center}.donut:before{content:"";position:absolute;inset:15px;border-radius:50%;background:#102238}.donut-center{z-index:1;text-align:center}.donut-center b{display:block;font-size:23px}.donut-center span{font-size:10px;color:var(--muted)}.legend-list{display:grid;gap:12px;font-size:11px;color:var(--muted)}.legend-list div{display:flex;align-items:center;gap:8px}.legend-list b{color:var(--text);margin-left:auto;font-size:12px}.swatch{width:8px;height:8px;border-radius:2px;background:var(--green)}.swatch.warn{background:var(--orange)}.swatch.off{background:#60738b}
+    .lower-grid{grid-template-columns:1.1fr 1.15fr .9fr}.inner{padding:0 18px 17px}.bars{display:grid;gap:13px;margin-top:18px}.bar-row{display:grid;grid-template-columns:58px 1fr 68px;gap:10px;align-items:center;font-size:11px}.bar-label{color:#b6c7d7}.bar-track{height:8px;background:#1a3045;border-radius:8px;overflow:hidden}.bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#388eff,#39d5e8)}.bar-value{text-align:right;color:#cfe0ef;font-variant-numeric:tabular-nums}.table{width:100%;border-collapse:collapse;margin-top:12px;font-size:11px}.table th{font-weight:500;color:#7890a8;text-align:left;padding:8px 5px;border-bottom:1px solid #1e344a}.table td{padding:10px 5px;border-bottom:1px solid #172b3f;color:#c4d2df}.table tr:last-child td{border-bottom:0}.rank{color:var(--cyan);font-weight:700;width:23px}.status{display:inline-flex;align-items:center;gap:6px}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}.status.critical:before{background:var(--red)}.status.info:before{background:var(--blue)}.alert-time{color:#7890a8!important;white-space:nowrap}.quality{padding:17px 18px}.quality-score{display:flex;align-items:center;justify-content:space-between;margin:16px 0 9px}.quality-score strong{font-size:28px;color:var(--green)}.quality-track{height:7px;background:#1a3045;border-radius:8px;overflow:hidden}.quality-track span{height:100%;width:96.8%;display:block;background:linear-gradient(90deg,#32d39a,#39d5e8);border-radius:8px}.quality-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:9px}.footer{text-align:center;color:#526b83;font-size:10px;padding-top:18px}
+    @media(max-width:1050px){.main-grid{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr 1fr}.quality-card{grid-column:span 2}}@media(max-width:700px){.shell{padding:15px}.topbar{align-items:flex-start}.brand h1{font-size:17px}.header-right .live{display:none}.toolbar{align-items:flex-start;flex-direction:column}.controls{width:100%;justify-content:space-between}.updated{margin-left:auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:14px}.kpi-value{font-size:25px}.lower-grid{grid-template-columns:1fr}.quality-card{grid-column:auto}.chart-box{height:230px}.donut-area{gap:15px}.donut{width:130px;height:130px}.header-right button{padding:7px}.legend{gap:8px}}
+    @media(max-width:380px){.kpi-value{font-size:22px}.donut-area{gap:10px}.donut{width:112px;height:112px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">▥</div><div><div class="eyebrow">GROUP METERING · ANALYTICS</div><h1>集团计量数据驾驶舱</h1></div></div>
+      <div class="header-right"><span class="live"><i class="pulse"></i>演示数据</span><button id="fullscreen" type="button" title="全屏显示">⛶ 全屏</button></div>
+    </header>
+    <section class="toolbar">
+      <div class="toolbar-note">数据概览 <strong>· 当前为前端模拟数据，不代表实际生产数据</strong></div>
+      <div class="controls"><label for="range" class="updated">趋势周期</label><select id="range" aria-label="趋势周期"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option></select><span class="updated">更新于 <span id="updatedAt">--:--:--</span></span><button id="refresh" type="button">↻ 刷新</button></div>
+    </section>
+    <section class="grid kpis" aria-label="核心指标">
+      <article class="card kpi" style="--glow:#39d5e8"><div class="kpi-label">在册计量器具</div><div class="kpi-main"><span class="kpi-value">2,486</span><span class="kpi-unit">台</span></div><div class="kpi-foot">较上月 <span class="trend-up">↗ 3.2%</span></div></article>
+      <article class="card kpi" style="--glow:#568cff"><div class="kpi-label">今日综合能耗</div><div class="kpi-main"><span class="kpi-value">18,642</span><span class="kpi-unit">kWh 标煤</span></div><div class="kpi-foot">较昨日 <span class="trend-down">↘ 2.4%</span></div></article>
+      <article class="card kpi" style="--glow:#32d39a"><div class="kpi-label">在线率</div><div class="kpi-main"><span class="kpi-value">96.8</span><span class="kpi-unit">%</span></div><div class="kpi-foot">在线 2,406 台 · 离线 80 台</div></article>
+      <article class="card kpi" style="--glow:#ffb454"><div class="kpi-label">待处理异常</div><div class="kpi-main"><span class="kpi-value">12</span><span class="kpi-unit">项</span></div><div class="kpi-foot">需关注 <span class="trend-up">3 项高优先级</span></div></article>
+    </section>
+    <section class="grid main-grid">
+      <article class="card">
+        <div class="card-head"><div><div class="card-title">综合能耗趋势</div><div class="card-sub">单位：kWh 标煤 · 模拟统计值</div></div><div class="legend"><span><i class="dot"></i>本期</span><span><i class="dot prior"></i>对比周期</span></div></div>
+        <div class="chart-box"><svg id="trendChart" role="img" aria-label="综合能耗趋势图" viewBox="0 0 800 240" preserveAspectRatio="none"></svg></div>
+      </article>
+      <article class="card side-card">
+        <div class="card-head"><div><div class="card-title">器具状态分布</div><div class="card-sub">按当前台账状态统计</div></div></div>
+        <div class="donut-area"><div class="donut"><div class="donut-center"><b>2,486</b><span>计量器具</span></div></div><div class="legend-list"><div><i class="swatch"></i>正常运行 <b>1,789</b></div><div><i class="swatch warn"></i>待检定 <b>398</b></div><div><i class="swatch off"></i>停用/离线 <b>299</b></div></div></div>
+      </article>
+    </section>
+    <section class="grid lower-grid">
+      <article class="card"><div class="card-head"><div><div class="card-title">分类型能耗</div><div class="card-sub">今日折算能耗 · 模拟统计值</div></div></div><div class="inner"><div class="bars"><div class="bar-row"><span class="bar-label">电</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><span class="bar-value">9,820</span></div><div class="bar-row"><span class="bar-label">蒸汽</span><div class="bar-track"><div class="bar-fill" style="width:61%;background:linear-gradient(90deg,#8a69ff,#b38cff)"></div></div><span class="bar-value">4,260</span></div><div class="bar-row"><span class="bar-label">天然气</span><div class="bar-track"><div class="bar-fill" style="width:39%;background:linear-gradient(90deg,#ff9d54,#ffca69)"></div></div><span class="bar-value">2,730</span></div><div class="bar-row"><span class="bar-label">水</span><div class="bar-track"><div class="bar-fill" style="width:25%;background:linear-gradient(90deg,#31b6d8,#39d5e8)"></div></div><span class="bar-value">1,832</span></div></div><div class="card-sub" style="margin-top:15px">展示折标煤值，便于跨介质对比</div></div></article>
+      <article class="card"><div class="card-head"><div><div class="card-title">用能单位排行</div><div class="card-sub">今日综合能耗 Top 5 · 模拟统计值</div></div></div><div class="inner"><table class="table"><thead><tr><th>排名</th><th>用能单位</th><th>能耗 (kWh)</th></tr></thead><tbody><tr><td class="rank">01</td><td>一号生产基地</td><td>5,286</td></tr><tr><td class="rank">02</td><td>动力中心</td><td>3,914</td></tr><tr><td class="rank">03</td><td>二号生产基地</td><td>3,208</td></tr><tr><td class="rank">04</td><td>研发中心</td><td>2,147</td></tr><tr><td class="rank">05</td><td>仓储物流中心</td><td>1,386</td></tr></tbody></table></div></article>
+      <article class="card"><div class="card-head"><div><div class="card-title">数据质量与告警</div><div class="card-sub">采集质量概览 · 模拟数据</div></div></div><div class="quality"><div class="quality-score"><span class="card-sub">数据完整率</span><strong>96.8%</strong></div><div class="quality-track"><span></span></div><div class="quality-foot"><span>有效读数 18,420</span><span>异常读数 612</span></div><table class="table"><tbody><tr><td><span class="status critical">离线超 2 小时</span></td><td class="alert-time">3 项</td></tr><tr><td><span class="status">检定即将到期</span></td><td class="alert-time">7 项</td></tr><tr><td><span class="status info">读数波动异常</span></td><td class="alert-time">2 项</td></tr></tbody></table></div></article>
+    </section>
+    <footer class="footer">集团计量管理平台 · 数据概览演示版 · 所有指标均为静态示例数据</footer>
+  </main>
+  <script>
+    (()=>{
+      const svg=document.getElementById('trendChart');
+      const range=document.getElementById('range');
+      const makeSeries=(n,offset,scale)=>Array.from({length:n},(_,i)=>Math.round((scale+Math.sin((i+offset)*.68)*scale*.11+Math.cos((i+offset)*.21)*scale*.055+(i%9===4?scale*.08:0))));
+      function draw(){
+        const n=Number(range.value), width=800, height=240, pad={l:48,r:12,t:12,b:30};
+        const current=makeSeries(n,2,18500), prior=makeSeries(n,-3,17800), max=Math.ceil(Math.max(...current,...prior)/5000)*5000;
+        const x=i=>pad.l+i*(width-pad.l-pad.r)/(n-1), y=v=>pad.t+(max-v)/max*(height-pad.t-pad.b);
+        const path=arr=>arr.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+        const area=`${path(current)} L${x(n-1)},${height-pad.b} L${x(0)},${height-pad.b} Z`;
+        let markup='';
+        for(let i=0;i<=4;i++){const val=max*i/4, yy=y(val);markup+=`<line class="gridline" x1="${pad.l}" y1="${yy}" x2="${width-pad.r}" y2="${yy}"/><text class="axis-label" x="${pad.l-8}" y="${yy+3}" text-anchor="end">${Math.round(val/1000)}k</text>`}
+        markup+=`<path class="area-current" fill="url(#areaGradient)" d="${area}"/><path class="line-prior" d="${path(prior)}"/><path class="line-current" d="${path(current)}"/>`;
+        const ticks=Math.min(7,n); for(let j=0;j<ticks;j++){const i=Math.round(j*(n-1)/(ticks-1||1)),label=n===7?`D-${6-i}`:n===30?`${i+1}日`:`第${Math.floor(i/7)+1}周`;markup+=`<text class="axis-label" x="${x(i)}" y="${height-7}" text-anchor="middle">${label}</text>`}
+        markup=`<defs><linearGradient id="areaGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#39d5e8"/><stop offset="1" stop-color="#39d5e8" stop-opacity="0"/></linearGradient></defs>`+markup;
+        svg.innerHTML=markup;
+      }
+      function updateTime(){document.getElementById('updatedAt').textContent=new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}
+      range.addEventListener('change',draw);document.getElementById('refresh').addEventListener('click',()=>{draw();updateTime()});
+      document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){document.getElementById('fullscreen').textContent='浏览器不支持全屏'}});
+      draw();updateTime();setInterval(updateTime,30000);
+    })();
+  </script>
+</body>
+</html>
